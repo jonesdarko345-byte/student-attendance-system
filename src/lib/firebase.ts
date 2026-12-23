@@ -26,19 +26,53 @@ const configWithOptionalDb = defaultConfig as typeof defaultConfig & {
   firestoreDatabaseId?: string;
 };
 
-const firebaseConfig = {
-  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID || defaultConfig.projectId,
-  appId: import.meta.env.VITE_FIREBASE_APP_ID || defaultConfig.appId,
-  apiKey: import.meta.env.VITE_FIREBASE_API_KEY || defaultConfig.apiKey,
-  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN || defaultConfig.authDomain,
-  firestoreDatabaseId:
-    import.meta.env.VITE_FIREBASE_FIRESTORE_DATABASE_ID ||
-    import.meta.env.VITE_FIRESTORE_DATABASE_ID ||
-    configWithOptionalDb.firestoreDatabaseId ||
-    'ai-studio-remixstudentbiom-5d7ae755-01c3-4373-8086-2a5905a03153',
-  storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET || defaultConfig.storageBucket,
-  messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID || defaultConfig.messagingSenderId,
-};
+const envApiKey = import.meta.env.VITE_FIREBASE_API_KEY?.trim();
+const envProjectId = import.meta.env.VITE_FIREBASE_PROJECT_ID?.trim();
+const envAuthDomain = import.meta.env.VITE_FIREBASE_AUTH_DOMAIN?.trim();
+const envAppId = import.meta.env.VITE_FIREBASE_APP_ID?.trim();
+const envStorageBucket = import.meta.env.VITE_FIREBASE_STORAGE_BUCKET?.trim();
+const envMessagingSenderId = import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID?.trim();
+const envDatabaseId =
+  import.meta.env.VITE_FIREBASE_FIRESTORE_DATABASE_ID?.trim() ||
+  import.meta.env.VITE_FIRESTORE_DATABASE_ID?.trim();
+
+// Only apply VITE_FIREBASE_* overrides when a complete, matching set is provided.
+// Prevents partial/stale env vars from mixing an API key from one Firebase project
+// with an authDomain or appId from another (which triggers auth/invalid-continue-uri).
+const hasCompleteEnvConfig = Boolean(
+  envApiKey &&
+    envProjectId &&
+    envAuthDomain &&
+    envAppId &&
+    !envProjectId.startsWith('ai-studio-') &&
+    envAuthDomain.includes(envProjectId)
+);
+
+const firebaseConfig = hasCompleteEnvConfig
+  ? {
+      projectId: envProjectId!,
+      appId: envAppId!,
+      apiKey: envApiKey!,
+      authDomain: envAuthDomain!,
+      firestoreDatabaseId:
+        envDatabaseId ||
+        configWithOptionalDb.firestoreDatabaseId ||
+        '(default)',
+      storageBucket: envStorageBucket || defaultConfig.storageBucket,
+      messagingSenderId: envMessagingSenderId || defaultConfig.messagingSenderId,
+    }
+  : {
+      projectId: defaultConfig.projectId,
+      appId: defaultConfig.appId,
+      apiKey: defaultConfig.apiKey,
+      authDomain: defaultConfig.authDomain,
+      firestoreDatabaseId:
+        envDatabaseId ||
+        configWithOptionalDb.firestoreDatabaseId ||
+        'ai-studio-remixstudentbiom-5d7ae755-01c3-4373-8086-2a5905a03153',
+      storageBucket: defaultConfig.storageBucket,
+      messagingSenderId: defaultConfig.messagingSenderId,
+    };
 
 export const activeFirestoreDatabaseId = firebaseConfig.firestoreDatabaseId;
 

@@ -188,6 +188,9 @@ export const AccessGate: React.FC<{ children: React.ReactNode }> = ({ children }
     if (code === 'auth/unauthorized-domain') {
       return 'This domain is not currently listed under Authorized Domains in Firebase Authentication.';
     }
+    if (code === 'auth/invalid-continue-uri') {
+      return 'Google Sign-In failed because the Firebase project API key and Auth Domain do not match. Please refresh the page or check your deployment Firebase configuration.';
+    }
     return 'Sign-in could not be completed. Please allow popups and try again.';
   };
 

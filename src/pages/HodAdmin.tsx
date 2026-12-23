@@ -227,6 +227,12 @@ export const HodAdmin: React.FC = () => {
     <div className="space-y-6 animate-in fade-in duration-300">
       {/* Executive HOD Governance Header */}
       <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-[#0b2942] to-[#003b5c] text-white p-6 sm:p-8 shadow-xl border border-slate-700/60">
+        <img
+          src="/assets/aistudio/UENR__1__c659fd60.jpg"
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none select-none absolute right-2 sm:right-8 top-1/2 -translate-y-1/2 h-[115%] w-auto max-w-none object-contain grayscale brightness-[1.06] contrast-[1.3] invert mix-blend-screen opacity-[0.14] [mask-image:linear-gradient(to_left,rgba(0,0,0,1)_45%,rgba(0,0,0,0)_100%)]"
+        />
         <div className="absolute -right-12 -top-12 w-60 h-60 rounded-full bg-teal-500/10 blur-3xl pointer-events-none" />
         <div className="absolute -left-12 -bottom-12 w-52 h-52 rounded-full bg-purple-500/10 blur-3xl pointer-events-none" />
 
@@ -242,24 +248,6 @@ export const HodAdmin: React.FC = () => {
             <p className="text-xs sm:text-sm text-slate-300 max-w-2xl leading-relaxed">
               Dedicated Head of Department command center for auditing staff actions, reviewing security alerts, managing Lecturer &amp; Class Rep approvals, and supervising system diagnostics. Completely isolated from Lecturer and Class Rep portals.
             </p>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2.5 shrink-0">
-            <div className="px-3.5 py-2 rounded-2xl bg-black/30 border border-white/15 text-xs flex items-center gap-2">
-              <span
-                className={`w-2.5 h-2.5 rounded-full ${
-                  isCloudConnected ? 'bg-emerald-400 animate-pulse' : 'bg-amber-400'
-                }`}
-              />
-              <div>
-                <div className="font-bold text-white leading-tight">
-                  {isSyncing ? 'Syncing Cloud...' : isCloudConnected ? 'Firestore Live' : 'Offline Cache'}
-                </div>
-                <div className="text-[10px] text-slate-400 font-mono truncate max-w-[160px]">
-                  DB: {activeFirestoreDatabaseId.slice(0, 18)}...
-                </div>
-              </div>
-            </div>
           </div>
         </div>
       </div>
