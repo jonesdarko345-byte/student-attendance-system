@@ -230,7 +230,7 @@ export const Header: React.FC = () => {
           </button>
 
           {/* Navigation Links (Desktop) */}
-          <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1 bg-black/20 p-1 rounded-xl border border-white/10">
+          <nav className="hidden lg:flex items-center gap-1 xl:gap-1.5 bg-white/[0.07] p-1.5 rounded-2xl border border-white/10">
             {navItems.map((item) => {
               const Icon = item.icon;
               const isActive = activeTab === item.id;
@@ -238,22 +238,22 @@ export const Header: React.FC = () => {
                 <button
                   key={item.id}
                   onClick={() => setActiveTab(item.id)}
-                  className={`flex items-center gap-1.5 px-2.5 xl:px-3 py-1.5 rounded-lg text-xs xl:text-[13px] font-semibold transition-all duration-150 cursor-pointer whitespace-nowrap ${
+                  className={`flex items-center gap-1.5 xl:gap-2 px-3 xl:px-4 py-2 rounded-xl text-[13px] xl:text-sm font-semibold tracking-tight transition-all duration-150 cursor-pointer whitespace-nowrap ${
                     isActive
                       ? item.isHodExclusive
                         ? 'bg-purple-600 text-white shadow-sm'
                         : 'bg-[#007c82] text-white shadow-sm'
                       : item.isHodExclusive
                       ? 'text-purple-200 hover:text-white hover:bg-purple-500/20'
-                      : 'text-slate-200 hover:text-white hover:bg-white/10'
+                      : 'text-slate-100/85 hover:text-white hover:bg-white/10'
                   }`}
                 >
                   <Icon
-                    className={`w-3.5 h-3.5 xl:w-4 xl:h-4 shrink-0 ${
+                    className={`w-4 h-4 shrink-0 ${
                       isActive
                         ? item.isHodExclusive
-                          ? 'text-purple-200'
-                          : 'text-emerald-300'
+                          ? 'text-purple-100'
+                          : 'text-emerald-200'
                         : item.isHodExclusive
                         ? 'text-purple-300'
                         : 'text-slate-300'
@@ -261,7 +261,7 @@ export const Header: React.FC = () => {
                   />
                   <span>{item.label}</span>
                   {item.isHodExclusive && unreadContactMessagesCount > 0 && (
-                    <span className="px-1.5 py-0.2 rounded-full bg-amber-400 text-slate-900 text-[10px] font-black tabular-nums">
+                    <span className="px-1.5 py-0.5 rounded-full bg-amber-400 text-slate-900 text-[10px] font-bold leading-none tabular-nums">
                       {unreadContactMessagesCount}
                     </span>
                   )}

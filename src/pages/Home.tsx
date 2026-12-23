@@ -1,6 +1,7 @@
 import React from 'react';
 import { useApp } from '../context/AppContext';
 import { DashboardTop } from '../components/DashboardTop';
+import { WeeklyAttendanceChart } from '../components/WeeklyAttendanceChart';
 import {
   CalendarCheck,
   Users,
@@ -23,6 +24,9 @@ export const Home: React.FC = () => {
       
       {/* Primary Executive Dashboard & Role Action Hero */}
       <DashboardTop />
+
+      {/* Daily Attendance Trends (Current Week) */}
+      <WeeklyAttendanceChart />
 
       {/* Streamlined Workflows Grid */}
       <section className="space-y-3">

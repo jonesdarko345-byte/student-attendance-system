@@ -175,14 +175,6 @@ export const Footer: React.FC = () => {
                 <span>Contact &amp; Review</span>
               </button>
               <span>·</span>
-              <button
-                type="button"
-                onClick={() => setShowLicenseModal(true)}
-                className="hover:text-slate-600 dark:hover:text-slate-300 underline underline-offset-2 transition-colors cursor-pointer"
-              >
-                Terms & Licensing
-              </button>
-              <span>·</span>
               <span className="font-mono text-[10px]">
                 v2.6 Enterprise · 2026/2027
               </span>
